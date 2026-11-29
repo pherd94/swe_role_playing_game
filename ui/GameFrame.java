@@ -1,21 +1,37 @@
 package ui;
 
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 
 import game.GameCharacter;
 
 public class GameFrame extends JFrame
 {
+    private CharacterPanel playerPanel;
+    private CharacterPanel monsterPanel;
+
     public GameFrame()
     {
-        super("턴제 RPG");
+        super("턴제 RPG - Round 1");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(600, 420);
         setLocationRelativeTo(null);    // 화면 가운데에 띄움
+        setLayout(new BorderLayout());
+
+        playerPanel = new CharacterPanel();
+        monsterPanel = new CharacterPanel();
+
+        // 플레이어는 왼쪽, 몬스터는 오른쪽
+        JPanel characters = new JPanel(new GridLayout(1, 2, 12, 0));
+        characters.add(playerPanel);
+        characters.add(monsterPanel);
+        add(characters, BorderLayout.NORTH);
 
         // 엔진 연결 전이라 고정값 캐릭터로 표시
-        CharacterPanel playerPanel = new CharacterPanel();
         playerPanel.update(new GameCharacter("Foobar the Warrior", 100, 50));
-        add(playerPanel);
+        monsterPanel.update(new GameCharacter("Slime the Great", 200, 10));
     }
 }
