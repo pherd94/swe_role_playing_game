@@ -5,6 +5,8 @@ import java.awt.GridLayout;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 
 import game.GameCharacter;
 
@@ -12,6 +14,7 @@ public class GameFrame extends JFrame
 {
     private CharacterPanel playerPanel;
     private CharacterPanel monsterPanel;
+    private JTextArea logArea;
 
     public GameFrame()
     {
@@ -29,6 +32,12 @@ public class GameFrame extends JFrame
         characters.add(playerPanel);
         characters.add(monsterPanel);
         add(characters, BorderLayout.NORTH);
+
+        // 전투 로그: 사용자가 고칠 수 없게 하고, 길어지면 스크롤
+        logArea = new JTextArea();
+        logArea.setEditable(false);
+        logArea.setLineWrap(true);
+        add(new JScrollPane(logArea), BorderLayout.CENTER);
 
         // 엔진 연결 전이라 고정값 캐릭터로 표시
         playerPanel.update(new GameCharacter("Foobar the Warrior", 100, 50));
