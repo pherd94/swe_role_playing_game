@@ -7,6 +7,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 
+import game.GameCharacter;
+
 /* 캐릭터 한 명의 이름·HP·힘을 보여주는 패널 */
 public class CharacterPanel extends JPanel
 {
@@ -29,12 +31,15 @@ public class CharacterPanel extends JPanel
         add(strengthLabel);
     }
 
-    public void showStatus(String name, int healthPoint, int maxHealthPoint, int strength)
+    public void update(GameCharacter character)
     {
-        nameLabel.setText(name);
-        hpBar.setMaximum(maxHealthPoint);
-        hpBar.setValue(Math.max(healthPoint, 0));
-        hpBar.setString("HP " + healthPoint + " / " + maxHealthPoint);
-        strengthLabel.setText("Strength: " + strength);
+        int hp = character.getHealthPoint();
+        int maxHp = character.getMaxHealthPoint();
+
+        nameLabel.setText(character.getName());
+        hpBar.setMaximum(maxHp);
+        hpBar.setValue(Math.max(hp, 0));    // HP가 음수여도 바는 0으로 그림
+        hpBar.setString("HP " + hp + " / " + maxHp);
+        strengthLabel.setText("Strength: " + character.getStrength());
     }
 }

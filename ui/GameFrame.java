@@ -2,6 +2,8 @@ package ui;
 
 import javax.swing.JFrame;
 
+import game.GameCharacter;
+
 public class GameFrame extends JFrame
 {
     public GameFrame()
@@ -11,9 +13,9 @@ public class GameFrame extends JFrame
         setSize(600, 420);
         setLocationRelativeTo(null);    // 화면 가운데에 띄움
 
-        // 백엔드 연결 전이라 고정값으로 표시
+        // 엔진 연결 전이라 고정값 캐릭터로 표시
         CharacterPanel playerPanel = new CharacterPanel();
-        playerPanel.showStatus("Foobar the Warrior", 100, 100, 50);
+        playerPanel.update(new GameCharacter("Foobar the Warrior", 100, 50));
         add(playerPanel);
     }
 }
