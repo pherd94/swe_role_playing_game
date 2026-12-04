@@ -61,6 +61,11 @@ public class GameFrame extends JFrame
             refresh();
         });
 
+        runButton.addActionListener(e -> {
+            logArea.append(engine.run() + "\n");
+            refresh();
+        });
+
         engine.startGame("Foobar the Warrior");
         refresh();
     }
