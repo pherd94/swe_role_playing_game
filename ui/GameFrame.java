@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -11,6 +12,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
 import game.GameEngine;
+import game.Skill;
 
 public class GameFrame extends JFrame
 {
@@ -61,6 +63,8 @@ public class GameFrame extends JFrame
             refresh();
         });
 
+        skillButton.addActionListener(e -> showSkillDialog());
+
         runButton.addActionListener(e -> {
             logArea.append(engine.run() + "\n");
             refresh();
@@ -81,6 +85,32 @@ public class GameFrame extends JFrame
         {
             showResult();
         }
+    }
+
+    // 스킬 목록을 버튼으로 보여주고, 고른 스킬로 한 턴 진행
+    private void showSkillDialog()
+    {
+        JDialog dialog = new JDialog(this, "스킬 선택", true);
+        dialog.setLayout(new GridLayout(0, 1, 0, 6));
+
+        for (Skill skill : engine.getSkills())
+        {
+            String text = skill.isReady()
+                    ? skill.getName() + " (데미지 " + skill.getDamage() + ")"
+                    : skill.getName() + " (" + skill.getRemainingCooldown() + "턴 뒤 사용 가능)";
+            JButton button = new JButton(text);
+            button.setEnabled(skill.isReady());     // 쿨타임 중인 스킬은 고를 수 없음
+            button.addActionListener(e -> {
+                dialog.dispose();
+                logArea.append(engine.useSkill(skill.getId()) + "\n");
+                refresh();
+            });
+            dialog.add(button);
+        }
+
+        dialog.pack();
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
     }
 
     // 게임이 끝나면 승리/패배 결과 창을 띄우고, 다시 시작하거나 종료함
