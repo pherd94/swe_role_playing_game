@@ -60,8 +60,15 @@ public class GameFrame extends JFrame
         add(buttons, BorderLayout.SOUTH);
 
         attackButton.addActionListener(e -> {
+            int stage = engine.getStage();
             logArea.append(engine.playerAttack() + "\n");
+            // 게임이 끝난 게 아니라 스테이지가 바뀌었으면 전환 화면을 띄움
+            boolean stageChanged = !engine.isGameOver() && engine.getStage() != stage;
             refresh();
+            if (stageChanged)
+            {
+                showStageTransition();
+            }
         });
 
         skillButton.addActionListener(e -> showSkillDialog());
@@ -104,8 +111,14 @@ public class GameFrame extends JFrame
             button.setEnabled(skill.isReady());     // 쿨타임 중인 스킬은 고를 수 없음
             button.addActionListener(e -> {
                 dialog.dispose();
+                int stage = engine.getStage();
                 logArea.append(engine.useSkill(skill.getId()) + "\n");
+                boolean stageChanged = !engine.isGameOver() && engine.getStage() != stage;
                 refresh();
+                if (stageChanged)
+                {
+                    showStageTransition();
+                }
             });
             dialog.add(button);
         }
@@ -136,6 +149,13 @@ public class GameFrame extends JFrame
         dialog.pack();
         dialog.setLocationRelativeTo(this);
         dialog.setVisible(true);
+    }
+
+    // 다음 스테이지 몬스터가 나왔음을 알려 줌
+    private void showStageTransition()
+    {
+        String message = "스테이지 " + engine.getStage() + "\n" + engine.getMonster().getName() + " 등장";
+        JOptionPane.showMessageDialog(this, message, "다음 스테이지", JOptionPane.INFORMATION_MESSAGE);
     }
 
     // 게임이 끝나면 승리/패배 결과 창을 띄우고, 다시 시작하거나 종료함
