@@ -12,6 +12,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
 import game.GameEngine;
+import game.Item;
 import game.Skill;
 
 public class GameFrame extends JFrame
@@ -64,6 +65,7 @@ public class GameFrame extends JFrame
         });
 
         skillButton.addActionListener(e -> showSkillDialog());
+        itemButton.addActionListener(e -> showItemDialog());
 
         runButton.addActionListener(e -> {
             logArea.append(engine.run() + "\n");
@@ -103,6 +105,29 @@ public class GameFrame extends JFrame
             button.addActionListener(e -> {
                 dialog.dispose();
                 logArea.append(engine.useSkill(skill.getId()) + "\n");
+                refresh();
+            });
+            dialog.add(button);
+        }
+
+        dialog.pack();
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
+    }
+
+    // 아이템 목록을 남은 개수와 함께 보여주고, 고른 아이템으로 한 턴 진행
+    private void showItemDialog()
+    {
+        JDialog dialog = new JDialog(this, "아이템 선택", true);
+        dialog.setLayout(new GridLayout(0, 1, 0, 6));
+
+        for (Item item : engine.getItems())
+        {
+            JButton button = new JButton(item.getName() + " (HP " + item.getHealAmount() + " 회복, 남은 개수 " + item.getCount() + ")");
+            button.setEnabled(item.isAvailable());  // 다 쓴 아이템은 고를 수 없음
+            button.addActionListener(e -> {
+                dialog.dispose();
+                logArea.append(engine.useItem(item.getId()) + "\n");
                 refresh();
             });
             dialog.add(button);
