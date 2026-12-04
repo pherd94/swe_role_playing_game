@@ -5,6 +5,7 @@ import java.awt.GridLayout;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
@@ -70,5 +71,17 @@ public class GameFrame extends JFrame
         playerPanel.update(engine.getPlayer());
         monsterPanel.update(engine.getMonster());
         setTitle("턴제 RPG - Stage " + engine.getStage() + " · Round " + engine.getRound());
+
+        if (engine.isGameOver())
+        {
+            showResult();
+        }
+    }
+
+    // 게임이 끝나면 승리/패배 결과 창을 띄움
+    private void showResult()
+    {
+        String message = engine.isPlayerWin() ? "승리했습니다." : "패배했습니다.";
+        JOptionPane.showMessageDialog(this, message, "게임 결과", JOptionPane.INFORMATION_MESSAGE);
     }
 }
