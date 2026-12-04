@@ -1,6 +1,7 @@
 package ui;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.GridLayout;
 
 import javax.swing.JButton;
@@ -89,6 +90,11 @@ public class GameFrame extends JFrame
         playerPanel.update(engine.getPlayer());
         monsterPanel.update(engine.getMonster());
         setTitle("턴제 RPG - Stage " + engine.getStage() + " · Round " + engine.getRound());
+
+        // 치명타를 맞은 쪽 패널을 빨갛게 강조 (null이면 원래 배경색)
+        Color critical = new Color(255, 210, 210);
+        monsterPanel.setBackground(engine.getPlayer().isLastHitCritical() ? critical : null);
+        playerPanel.setBackground(engine.getMonster().isLastHitCritical() ? critical : null);
 
         if (engine.isGameOver())
         {
