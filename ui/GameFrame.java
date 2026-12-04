@@ -55,6 +55,11 @@ public class GameFrame extends JFrame
         buttons.add(runButton);
         add(buttons, BorderLayout.SOUTH);
 
+        attackButton.addActionListener(e -> {
+            logArea.append(engine.playerAttack() + "\n");
+            refresh();
+        });
+
         engine.startGame("Foobar the Warrior");
         refresh();
     }
