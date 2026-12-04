@@ -9,17 +9,19 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
-import game.GameCharacter;
+import game.GameEngine;
 
 public class GameFrame extends JFrame
 {
+    private GameEngine engine;
     private CharacterPanel playerPanel;
     private CharacterPanel monsterPanel;
     private JTextArea logArea;
 
-    public GameFrame()
+    public GameFrame(GameEngine engine)
     {
-        super("턴제 RPG - Round 1");
+        super("턴제 RPG");
+        this.engine = engine;
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(600, 420);
         setLocationRelativeTo(null);    // 화면 가운데에 띄움
@@ -53,8 +55,15 @@ public class GameFrame extends JFrame
         buttons.add(runButton);
         add(buttons, BorderLayout.SOUTH);
 
-        // 엔진 연결 전이라 고정값 캐릭터로 표시
-        playerPanel.update(new GameCharacter("Foobar the Warrior", 100, 50));
-        monsterPanel.update(new GameCharacter("Slime the Great", 200, 10));
+        engine.startGame("Foobar the Warrior");
+        refresh();
+    }
+
+    // 엔진의 현재 상태를 화면에 다시 그림
+    private void refresh()
+    {
+        playerPanel.update(engine.getPlayer());
+        monsterPanel.update(engine.getMonster());
+        setTitle("턴제 RPG - Stage " + engine.getStage() + " · Round " + engine.getRound());
     }
 }
