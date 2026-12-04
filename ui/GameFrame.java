@@ -3,6 +3,7 @@ package ui;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -38,6 +39,19 @@ public class GameFrame extends JFrame
         logArea.setEditable(false);
         logArea.setLineWrap(true);
         add(new JScrollPane(logArea), BorderLayout.CENTER);
+
+        // 행동 버튼: 공격, 스킬, 아이템, 도망
+        JButton attackButton = new JButton("공격");
+        JButton skillButton = new JButton("스킬");
+        JButton itemButton = new JButton("아이템");
+        JButton runButton = new JButton("도망");
+
+        JPanel buttons = new JPanel(new GridLayout(1, 4, 8, 0));
+        buttons.add(attackButton);
+        buttons.add(skillButton);
+        buttons.add(itemButton);
+        buttons.add(runButton);
+        add(buttons, BorderLayout.SOUTH);
 
         // 엔진 연결 전이라 고정값 캐릭터로 표시
         playerPanel.update(new GameCharacter("Foobar the Warrior", 100, 50));
