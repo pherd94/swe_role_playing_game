@@ -83,10 +83,23 @@ public class GameFrame extends JFrame
         }
     }
 
-    // 게임이 끝나면 승리/패배 결과 창을 띄움
+    // 게임이 끝나면 승리/패배 결과 창을 띄우고, 다시 시작하거나 종료함
     private void showResult()
     {
         String message = engine.isPlayerWin() ? "승리했습니다." : "패배했습니다.";
-        JOptionPane.showMessageDialog(this, message, "게임 결과", JOptionPane.INFORMATION_MESSAGE);
+        String[] options = {"다시 시작", "종료"};
+        int choice = JOptionPane.showOptionDialog(this, message, "게임 결과",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options, options[0]);
+
+        if (choice == 0)
+        {
+            engine.startGame(engine.getPlayer().getName());
+            logArea.setText("");
+            refresh();
+        }
+        else
+        {
+            dispose();
+        }
     }
 }
