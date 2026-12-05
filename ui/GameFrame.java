@@ -160,6 +160,7 @@ public class GameFrame extends JFrame
     // 다음 스테이지 몬스터가 나왔음을 알려 줌
     private void showStageTransition()
     {
+        monsterPanel.setBackground(null);   // 이전 몬스터를 친 치명타 강조가 새 몬스터에 남지 않게 지움
         String message = "스테이지 " + engine.getStage() + "\n" + engine.getMonster().getName() + " 등장";
         JOptionPane.showMessageDialog(this, message, "다음 스테이지", JOptionPane.INFORMATION_MESSAGE);
     }
