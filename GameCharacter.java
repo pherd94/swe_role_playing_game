@@ -1,84 +1,62 @@
-public class GameCharacter
-{
-    /* data: instance variables */
+package game;
+
+import java.util.concurrent.ThreadLocalRandom;
+
+public class GameCharacter {
     private String name;
     private int healthPoint;
+    private int maxHealthPoint;
     private int strength;
+    private boolean lastHitCritical;
 
-    /* Constructors */
-    public GameCharacter(String characterName)
-    {
-        name = characterName;
-        healthPoint = 50;
-        strength = 50;
+    public GameCharacter() { this("Character", 100, 10); }
+
+    public GameCharacter(String name, int healthPoint, int strength) {
+        setName(name);
+        setMaxHealthPoint(healthPoint);
+        setHealthPoint(healthPoint);
+        setStrength(strength);
     }
 
-    public GameCharacter(String characterName, int initHp, int initStr)
-    {
-        name = characterName;   // setName(chracterName);
-        healthPoint = initHp;   // setHealthPoint(initHp);
-        strength = initStr;     // setStrength(initStr);
+    public int attack(GameCharacter enemy) {
+        lastHitCritical = false;
+        if (isDead() || enemy.isDead()) return 0;
+        int damage = generateAttackHitPoint();
+        enemy.setHealthPoint(enemy.getHealthPoint() - damage);
+        return damage;
     }
 
-    /* Methods */
-
-    public void printStatus()
-    {
-        System.out.println("Name: " + name);
-        System.out.println("HP: " + healthPoint);
-        System.out.println("Strength: " + strength);
+    private int generateAttackHitPoint() {
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        long min = Math.max(1, (long) Math.ceil(strength * 0.8));
+        long max = Math.max(min, (long) Math.floor(strength * 1.2));
+        long damage = random.nextLong(min, max + 1);
+        lastHitCritical = random.nextDouble() < 0.1;
+        return (int) Math.min(Integer.MAX_VALUE, lastHitCritical ? damage * 2 : damage);
     }
 
-    /* atack() method */
+    public boolean isDead() { return healthPoint == 0; }
+    public boolean isLastHitCritical() { return lastHitCritical; }
+    public void setLastHitCritical(boolean value) { lastHitCritical = value; }
+    public String getName() { return name; }
+    public int getHealthPoint() { return healthPoint; }
+    public int getMaxHealthPoint() { return maxHealthPoint; }
+    public int getStrength() { return strength; }
 
-    public void attack(GameCharacter enemy)
-    {
-        int damage = strength;
-        
-        /* getting hp of the enemy */
-        int enemyHp = enemy.getHealthPoint();
-        int updateHp = enemyHp - damage;
-
-        enemy.setHealthPoint(updateHp);
+    public void setName(String name) {
+        if (name == null || name.trim().isEmpty()) throw new IllegalArgumentException("Name is empty");
+        this.name = name;
     }
-
-    public boolean isDead()
-    {
-        return healthPoint <= 0;
+    public void setHealthPoint(int healthPoint) {
+        this.healthPoint = Math.max(0, Math.min(maxHealthPoint, healthPoint));
     }
-
-    /* private int generateAttackHitPoint() */
-
-
-    /* getters and setters */
-    
-    public String getName()
-    {
-        return name;
+    public void setMaxHealthPoint(int maxHealthPoint) {
+        if (maxHealthPoint < 1) throw new IllegalArgumentException("Invalid max HP");
+        this.maxHealthPoint = maxHealthPoint;
+        setHealthPoint(healthPoint);
     }
-
-    public void setName(String updateName)
-    {
-        name = updateName;
-    }
-
-    public int getHealthPoint()
-    {
-        return healthPoint;
-    }
-
-    public void setHealthPoint(int updateHealthPoint)
-    {
-        healthPoint = updateHealthPoint;
-    }
-
-    public int getStrength()
-    {
-        return strength;
-    }
-
-    public void setStrength(int updateStrength)
-    {
-        strength = updateStrength;
+    public void setStrength(int strength) {
+        if (strength < 1) throw new IllegalArgumentException("Invalid strength");
+        this.strength = strength;
     }
 }
